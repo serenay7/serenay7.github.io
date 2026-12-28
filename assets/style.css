@@ -1,0 +1,105 @@
+*, ::before, ::after { box-sizing: border-box; }
+* { margin: 0; }
+
+html { scrollbar-gutter: stable; }
+
+/* same grid and same top edge on every screen, so nothing jumps */
+body {
+  --top: clamp(4rem, 11vh, 8rem);
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: minmax(0, 34rem) 12rem;
+  justify-content: center;
+  align-items: start;
+  gap: 3rem;
+  padding: var(--top) clamp(2.75rem, 8vw, 8rem) 2rem;
+  background: #fff;
+  color: #111;
+  font: 1rem/1.5 "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+/* without js everything is simply one page */
+section + section { margin-top: 4rem; }
+.js section { display: none; margin: 0; scroll-margin-top: 100vh; }
+.js section.on { display: block; }
+
+h1, h2 { font-size: 1.875rem; font-weight: 700; line-height: 1.1; letter-spacing: -.025em; }
+p { margin-top: 1rem; }
+.when { margin-top: .35rem; color: #666; }
+h2:focus { outline: none; }
+p a { color: inherit; text-underline-offset: .2em; }
+
+.chapters { position: relative; list-style: none; margin-top: 1.5rem; padding: 0; }
+.chapters li { position: relative; padding: 0 0 1.75rem 1.75rem; }
+.chapters li:last-child { padding-bottom: 0; }
+/* one line, and one dot on the chapter being read */
+.chapters::before {
+  content: "";
+  position: absolute;
+  left: calc(.35rem - 1px);
+  top: .8rem;
+  bottom: .3rem;
+  width: 2px;
+  background: #111;
+}
+.chapters li[data-selected]::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: .5rem;
+  width: .7rem;
+  height: .7rem;
+  border-radius: 50%;
+  background: #111;
+}
+.chapters h3, .chapters .when { display: inline; }
+.chapters h3 { margin-right: .4rem; font-size: 1.25rem; font-weight: 400; line-height: 1.3; }
+.chapters p:not(.when) { margin-top: .35rem; }
+
+nav { display: flex; flex-direction: column; align-items: flex-start; margin-top: 1.75rem; }
+nav a {
+  padding: .3rem 0;
+  color: inherit;
+  font-size: 1.25rem;
+  line-height: 1.3;
+  text-decoration: none;
+}
+#menu nav a[data-selected] { text-decoration: underline 2px; text-underline-offset: .2em; }
+nav.links { flex-flow: row wrap; gap: 0 .5rem; margin-top: 1.25rem; }
+nav.links a { font-size: 1rem; }
+nav.links span { padding: .3rem 0; line-height: 1.3; }
+/* sits in the blank space above the title, so the title never moves */
+section { position: relative; }
+nav.back { position: absolute; bottom: 100%; margin: 0 0 .25rem; }
+nav.back a { font-size: 1rem; }
+nav a:focus-visible { outline: none; text-decoration: underline 2px; text-underline-offset: .2em; }
+
+aside { position: sticky; top: var(--top); }
+#say { min-height: 3em; margin: 0 0 1.5rem; text-align: center; text-wrap: balance; display: grid; align-items: end; }
+#cat { display: block; width: 100%; overflow: visible; }
+#outline, #grip { fill: none; stroke-linejoin: round; stroke-linecap: round; }
+#outline { stroke: #111; stroke-width: 5; }
+#grip { stroke: transparent; stroke-width: 34; pointer-events: stroke; cursor: grab; touch-action: none; }
+#grip:active { cursor: grabbing; }
+#face { pointer-events: none; }
+
+/* on phones the cat sits in a bar at the bottom */
+@media (max-width: 720px) {
+  body { grid-template-columns: minmax(0, 1fr); align-content: start; padding-bottom: 7rem; }
+  aside {
+    position: fixed;
+    z-index: 2;
+    inset: auto 0 0;
+    width: auto;
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 1rem;
+    padding: .6rem 1.25rem;
+    background: #fff;
+    border-top: 2px solid #111;
+  }
+  #cat { width: 4.5rem; flex: none; }
+  #say { min-height: 0; margin: 0; text-align: left; }
+}
